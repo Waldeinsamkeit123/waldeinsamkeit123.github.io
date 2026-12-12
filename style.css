@@ -58,8 +58,8 @@ nav a:is(:hover, [aria-current])::after { transform: translateX(-50%) }
 h1 { font: 400 clamp(5.3rem, 8.6vw, 9.5rem)/1.07 var(--serif); letter-spacing: -.06em; margin: 12px 0 20px -.045em }
 h1:lang(zh-CN) { letter-spacing: .09em; line-height: 1.24; margin-left: -.025em }
 .bio { line-height: 1.9; font-size: clamp(1.05rem, 1.32vw, 1.28rem); letter-spacing: .04em; color: #f3f6fb; text-wrap: pretty }
-.bio { max-width: 31rem; text-shadow: 0 1px 5px #05112488 }
-.bio span { white-space: nowrap }
+.bio { max-width: 28em; text-shadow: 0 1px 5px #05112488 }
+.bio span, #beyond p span { white-space: nowrap }
 .actions { gap: 16px; margin-top: 37px }
 .button {
   gap: 10px; height: 49px; justify-content: center; border: 1px solid #ffffff94; border-radius: 30px;
@@ -112,14 +112,15 @@ a.project:hover svg { transform: scale(1.16) }
 .earlier .project h3 { font-size: 1.2rem }
 .earlier .project p { font-size: .94rem }
 .earlier svg { width: 18px; height: 18px; justify-self: center }
-#beyond button {
-  display: grid; align-items: end; width: 100%; min-height: clamp(240px, 30vw, 480px);
-  padding-bottom: clamp(22px, 3vw, 46px); font-size: clamp(1.5rem, 2.2vw, 2rem); cursor: zoom-in;
-  background: linear-gradient(transparent 72%, #04142a99), url("assets/fjord.webp") 58% 51% / cover;
+#beyond {
+  position: relative; display: grid; align-items: end; min-height: clamp(240px, 30vw, 480px);
+  padding-bottom: clamp(22px, 3vw, 46px);
+  background: linear-gradient(transparent 45%, #04142acc), var(--night) url("assets/fjord.webp") 58% 51% / cover;
 }
-#beyond .wrap { display: flex; justify-content: space-between; align-items: center }
+#beyond button { display: flex; justify-content: space-between; align-items: center; width: 100%; font-size: clamp(1.5rem, 2.2vw, 2rem); cursor: zoom-in }
+#beyond button::after { content: ""; position: absolute; inset: 0 }
+#beyond p { margin-top: 9px; color: #eef4fa; font-size: .96rem; line-height: 1.65; text-wrap: pretty }
 #beyond svg { width: 22px; height: 22px }
-#beyond button:focus-visible { outline-offset: -5px }
 footer .wrap { gap: 40px; min-height: 116px; font-size: .93rem; color: #dce5ef }
 footer .brand { font-size: 1.4rem; letter-spacing: .08em }
 .profile { gap: 10px }
