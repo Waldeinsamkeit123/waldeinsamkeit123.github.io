@@ -165,8 +165,12 @@ html[lang=en] .story { max-width: min(24em, 44vw) }
   footer .wrap { gap: 24px }
 }
 @media (max-width: 800px) and (orientation: portrait) {
-  .landscapes picture img { object-position: 50% 91% }
-  .landscapes:has(picture .current)::after { background: linear-gradient(180deg, #04102540, transparent 70%, #05162a08 82%, #030e23a6) }
+  .landscapes picture img { object-position: 50% 78% }
+  .landscapes:has(picture .current)::after {
+    background: linear-gradient(180deg, #04102540, transparent 70%, #05162a08 82%, #030e23ba),
+                radial-gradient(ellipse at 18% 44%, #03102994 0%, transparent 57%);
+  }
+  .intro { align-self: start; padding-top: clamp(75px, 13svh, 150px) }
 }
 @media (max-width: 620px) {
   header { min-height: max(660px, 94svh) }
