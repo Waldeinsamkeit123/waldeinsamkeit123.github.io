@@ -29,6 +29,7 @@ header {
 .landscapes, .landscapes img, .landscapes::after { position: absolute; inset: 0; width: 100%; height: 100% }
 .landscapes { z-index: -1 }
 .landscapes img { object-fit: cover; object-position: 63% 55%; opacity: 0; transition: opacity .65s }
+.landscapes picture img { object-position: 65% 35% }
 .landscapes .current { opacity: 1 }
 .landscapes::after {
   content: "";
@@ -55,6 +56,7 @@ nav a:is(:hover, [aria-current])::after { transform: translateX(-50%) }
 }
 .eyebrow::before { content: ""; width: 42px; height: 1px; background: currentColor }
 h1 { font: 400 clamp(5.3rem, 8.6vw, 9.5rem)/1.07 var(--serif); letter-spacing: -.06em; margin: 12px 0 20px -.045em }
+h1:lang(zh-CN) { letter-spacing: .09em; line-height: 1.24; margin-left: -.025em }
 .bio { line-height: 1.9; font-size: clamp(1.05rem, 1.32vw, 1.28rem); letter-spacing: .04em; color: #f3f6fb; text-wrap: pretty }
 .bio { max-width: 31rem; text-shadow: 0 1px 5px #05112488 }
 .bio span { white-space: nowrap }
@@ -107,13 +109,13 @@ article p { margin: 14px 0 21px }
 #beyond button {
   display: grid; align-items: end; width: 100%; min-height: clamp(240px, 30vw, 480px);
   padding-bottom: clamp(22px, 3vw, 46px); font-size: clamp(1.5rem, 2.2vw, 2rem); cursor: zoom-in;
-  background: linear-gradient(transparent 55%, #04142abf), url("assets/autumn.webp") 70% 59% / cover;
+  background: linear-gradient(transparent 72%, #04142a99), url("assets/fjord.webp") 58% 51% / cover;
 }
 #beyond .wrap { display: flex; justify-content: space-between; align-items: center }
 #beyond svg { width: 22px; height: 22px }
 #beyond button:focus-visible { outline-offset: -5px }
 footer .wrap { gap: 40px; min-height: 116px; font-size: .93rem; color: #dce5ef }
-footer .brand { font-size: 1.4rem }
+footer .brand { font-size: 1.4rem; letter-spacing: .08em }
 .profile { gap: 10px }
 
 dialog { border: 0; padding: 0; width: 100%; height: 100%; max-height: 100%; max-width: 100%; color: white; background: #030d1a }
@@ -124,8 +126,10 @@ dialog::backdrop { background: #030d1a }
 #close svg { width: 26px; height: 26px }
 .art-info { margin: 18px auto 0; width: min(95%, 620px); justify-content: space-between; text-align: center }
 .art-info button { font-size: .93rem; padding: 14px }
-.art-info strong { display: block; font-size: 1.1rem; font-weight: 500 }
-.art-info span { font-size: .8rem; color: #b6c4d6 }
+.art-info strong { font-size: 1.1rem; font-weight: 500 }
+.art-info span { font-size: .8rem; color: #b6c4d6; margin-left: .4em; white-space: nowrap }
+.art-info a:not([hidden]) { display: block; color: var(--gold); font-size: .93rem; padding: 10px 0; text-wrap: balance }
+.art-info a:hover { text-decoration: underline; text-underline-offset: 4px }
 html[lang=en] .section-title span { display: none }
 html[lang=en] :is(h2,h3) { font-weight: 400; letter-spacing: -.03em }
 html[lang=en] h3 { font-size: clamp(1.5rem, 2.1vw, 2rem) }
@@ -137,6 +141,7 @@ html[lang=en] .bio { max-width: min(26em, 45vw) }
   .top { gap: 22px }
   nav { gap: 22px; font-size: .93rem }
   .landscapes img { object-position: 58% 50% }
+  .landscapes picture img { object-position: 71% 50% }
   .landscapes::after { background: linear-gradient(90deg,#03142cb5,transparent 83%),linear-gradient(#04142a88,transparent 42%,#04142a55 75%,#04142aab) }
   .project { grid-template-columns: 25% 1fr auto }
 }
@@ -162,13 +167,12 @@ html[lang=en] .bio { max-width: min(26em, 45vw) }
   .section-title { margin-bottom: 28px }
   footer .wrap { gap: 24px }
 }
-@media (max-width: 800px) and (orientation: portrait) {
-  .landscapes picture img { object-position: 50% 78% }
+@media (max-width: 620px) and (orientation: portrait) {
+  .landscapes picture img { object-position: 50% 72% }
   .landscapes:has(picture .current)::after {
     background: linear-gradient(180deg, #04102540, transparent 70%, #05162a08 82%, #030e23ba),
                 radial-gradient(ellipse at 18% 44%, #03102994 0%, transparent 57%);
   }
-  .intro { align-self: start; padding-top: clamp(75px, 13svh, 150px) }
 }
 @media (max-width: 620px) {
   header { min-height: max(660px, 94svh) }
@@ -177,14 +181,15 @@ html[lang=en] .bio { max-width: min(26em, 45vw) }
   #language { font-size: .875rem; gap: 6px }
   .landscapes img { object-position: 77% center }
   .landscapes::after { background: linear-gradient(180deg, #03132880 0%, #04142aaa 35%, #04132955 58%, transparent 73%, #04142ab0), linear-gradient(90deg, #04132940, transparent) }
-  .intro { align-self: start; padding: clamp(65px, 11svh, 115px) 0 140px }
+  .intro { align-self: start; padding: clamp(24px, 4svh, 55px) 0 140px }
   .eyebrow { font-size: .75rem; letter-spacing: .12em; gap: 11px }
   .eyebrow::before { width: 27px }
   h1 { font-size: clamp(3.7rem, 15.6vw, 5.7rem); margin-block: 16px 21px }
   .bio { font-size: 1rem; letter-spacing: normal; line-height: 1.85 }
   .bio { text-wrap: balance }
   .bio, html[lang=en] .bio { max-width: 23em }
-  .actions { margin-top: 29px; gap: 12px }
+  .actions { margin-top: 23px; gap: 12px }
+  .github:not(:hover) { background: #04142a80 }
   .button { font-size: .925rem; padding-inline: 22px; height: 46px; gap: 9px }
   .button svg { width: 18px; height: 18px }
   .lower { font-size: .81rem; padding-bottom: 18px }
@@ -202,6 +207,9 @@ html[lang=en] .bio { max-width: min(26em, 45vw) }
   article p { margin: 10px 0 15px }
   .project { padding-block: 23px }
   #projects .section-title { margin-bottom: 5px }
+  .art-info { display: grid; grid-template-columns: 1fr 1fr; margin-top: 12px }
+  .art-info p { grid-area: 1 / 1 / 2 / 3 }
+  .art-info button { padding: 10px }
   footer .wrap { flex-wrap: wrap; padding-block: 30px; gap: 20px; font-size: .875rem }
   footer .brand { width: 100% }
   .profile { margin-right: auto }
@@ -216,7 +224,7 @@ html[lang=en] .bio { max-width: min(26em, 45vw) }
   .eyebrow::before { display: none }
   .button { padding-inline: 15px; font-size: .875rem }
   .actions { flex-wrap: wrap }
-  .intro { padding-block: 48px 98px }
+  .intro { padding-bottom: 98px }
   header { min-height: max(580px, 96svh) }
 }
 @media (prefers-reduced-motion: reduce) {
