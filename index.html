@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>王涵 Han Wang · 实验粒子物理</title>
-  <meta name="description" content="王涵（Han Wang）的个人主页。CMS 实验、HGCal 模块测试、希格斯物理研究和个人项目。">
+  <meta name="description" content="王涵（Han Wang）的个人主页。CMS 实验、HGCal 模块测试、希格斯物理研究和近期参与的项目。">
   <meta name="theme-color" content="#081b36">
   <meta property="og:type" content="website">
   <meta property="og:title" content="王涵 Han Wang · Experimental Particle Physics">
-  <meta property="og:description" content="CMS, the high-granularity calorimeter, Higgs physics and a few personal projects.">
+  <meta property="og:description" content="Han Wang’s work on CMS, the high-granularity calorimeter and Higgs physics, along with current and earlier projects.">
   <meta property="og:image" content="https://waldeinsamkeit123.github.io/assets/xinjiang.webp">
   <meta property="og:url" content="https://waldeinsamkeit123.github.io/">
   <link rel="icon" href="assets/orbit.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=c2b59347">
+  <link rel="stylesheet" href="style.css?v=203573f0">
   <script defer src="site.js?v=a5a881ab"></script>
 </head>
 <body>
@@ -39,7 +39,7 @@
       <nav id="nav" aria-label="导航" data-label="Navigation">
         <a href="#home" data-en="Home">首页</a>
         <a href="#research" data-en="Research">研究方向</a>
-        <a href="#projects" data-en="Projects">个人项目</a>
+        <a href="#projects" data-en="Projects">近期项目</a>
         <a href="#beyond" data-en="Beyond physics">物理之外</a>
       </nav>
       <button id="language" aria-label="Switch to English" data-label="切换到中文">
@@ -97,24 +97,59 @@
     </section>
     <section id="projects" class="wrap">
       <div class="section-title">
-        <h2 data-en="Selected projects">个人项目</h2>
-        <span lang="en">Selected projects</span>
+        <h2 data-en="Current projects">近期项目</h2>
+        <span lang="en">Current projects</span>
       </div>
-      <a class="project" href="https://github.com/Waldeinsamkeit123/BDTtraining">
-        <h3>BDTtraining</h3>
-        <p data-en="An XGBoost baseline for comparing classifiers in boosted Higgs analyses. The test data stay out of early stopping so the final comparison is independent.">用 XGBoost 训练一个基准模型，比较不同方法识别高横动量希格斯事例的能力。测试数据只用于最终评估。</p>
+      <a class="project" href="https://gitlab.cern.ch/tthcc-run-3/pepper-tth/-/tree/dev/boost?ref_type=heads">
+        <div>
+          <h3>pepper-tth</h3>
+          <small>CERN GitLab · dev/boost</small>
+        </div>
+        <p data-en="I use Pepper to select ttH candidates in CMS Run 3 data and simulation. I look for events where the two charm jets from a Higgs decay merge into one large-radius jet.">我用 Pepper 从 CMS Run 3 数据和模拟样本中筛选 ttH 候选事例，关注希格斯衰变产生的两个粲喷注合并成一个大半径喷注的情形。</p>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg>
+      </a>
+      <div class="project">
+        <div>
+          <h3>nanoaod-train</h3>
+          <small data-en="Private repository">私有仓库</small>
+        </div>
+        <p data-en="I train a neural network on CMS NanoAOD samples to distinguish ttH events from similar backgrounds, then test it on events held out of training.">我从 CMS NanoAOD 中整理训练样本，用神经网络区分 ttH 信号和相似的背景事例，再用独立样本检验分类效果。</p>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>
+      </div>
+      <a class="project" href="https://github.com/Waldeinsamkeit123/mutag-calib/tree/main/ttHcc_calib">
+        <div>
+          <h3>mutag-calib</h3>
+          <small data-en="My fork · ttHcc_calib">个人 fork · ttHcc_calib</small>
+        </div>
+        <p data-en="I use muon-tagged jets to calibrate jet taggers for ttH. After subtracting non-QCD backgrounds from data, I use the jet kinematics to reweight the QCD simulation.">我用含 μ 子的大半径喷注校准 ttH 分析中的喷注标记算法。扣除非 QCD 背景后，再根据喷注的运动学分布对 QCD 模拟样本做重加权。</p>
         <svg aria-hidden="true"><use href="#github"/></svg>
       </a>
-      <a class="project" href="https://github.com/Waldeinsamkeit123/pixet_code">
-        <h3>pixet_code</h3>
-        <p data-en="Python tools for turning PIXET output into ROOT files, filtering fluorescence clusters and fitting energy spectra.">用 Python 把 PIXET 数据转换成 ROOT 文件，筛除荧光团簇，再对能谱做拟合。</p>
+      <a class="project" href="https://github.com/Waldeinsamkeit123/CLUEstering/tree/dev/4d">
+        <div>
+          <h3>CLUEstering</h3>
+          <small>GitHub · dev/4d</small>
+        </div>
+        <p data-en="I’m interested in how CLUE groups hits in a calorimeter. It uses the energy deposited at each hit to estimate local density, then builds clusters around density peaks.">我关注 CLUE 如何把量能器里的击中点聚成簇。它用每个点的沉积能量作为权重，计算局部密度，再围绕密度峰形成簇。</p>
         <svg aria-hidden="true"><use href="#github"/></svg>
       </a>
-      <a class="project" href="https://github.com/Waldeinsamkeit123/Cyber_Pet">
-        <h3>Cyber Pet</h3>
-        <p data-en="Three little companions for the Codex desktop. Shu, Pao and Zou can each look in sixteen directions, wave and run across the screen.">给 Codex 桌面做的三个小伙伴。Shu、Pao 和 Zou 会挥手、奔跑，还能朝十六个方向张望。</p>
-        <svg aria-hidden="true"><use href="#github"/></svg>
-      </a>
+      <div class="earlier">
+        <h2 data-en="Earlier personal projects">早期个人项目</h2>
+        <a class="project" href="https://github.com/Waldeinsamkeit123/BDTtraining">
+          <h3>BDTtraining</h3>
+          <p data-en="An XGBoost baseline for event classification.">用 XGBoost 做事例分类。</p>
+          <svg aria-hidden="true"><use href="#github"/></svg>
+        </a>
+        <a class="project" href="https://github.com/Waldeinsamkeit123/pixet_code">
+          <h3>pixet_code</h3>
+          <p data-en="Python tools for fitting PIXET energy spectra.">用 Python 拟合 PIXET 能谱。</p>
+          <svg aria-hidden="true"><use href="#github"/></svg>
+        </a>
+        <a class="project" href="https://github.com/Waldeinsamkeit123/Cyber_Pet">
+          <h3>Cyber Pet</h3>
+          <p data-en="Three desktop pets for Codex.">给 Codex 做的三只桌宠。</p>
+          <svg aria-hidden="true"><use href="#github"/></svg>
+        </a>
+      </div>
     </section>
     <section id="beyond">
       <h2>

@@ -101,11 +101,17 @@ article p { margin: 14px 0 21px }
 .inline:hover { border-color: currentColor }
 #projects { padding-bottom: clamp(68px, 7vw, 120px) }
 #projects .section-title { margin-bottom: 20px }
-.project { display: grid; grid-template-columns: 24% 1fr auto; gap: 5%; align-items: center; padding-block: 30px; border-bottom: 1px solid var(--line) }
+.project { display: grid; grid-template-columns: 24% 1fr 23px; gap: 5%; align-items: center; padding-block: 26px; border-bottom: 1px solid var(--line) }
 .project h3 { font: 400 clamp(1.55rem, 2vw, 2rem) var(--serif); letter-spacing: -.025em }
+.project small { display: block; margin-top: 7px; color: var(--muted); line-height: 1.5 }
 .project svg { width: 23px; height: 23px; color: #51667c; transition: transform .25s }
-.project:hover h3, .project:hover svg { color: #215e99 }
-.project:hover svg { transform: scale(1.16) }
+a.project:hover h3, a.project:hover svg { color: #215e99 }
+a.project:hover svg { transform: scale(1.16) }
+.earlier h2 { margin: 46px 0 12px; font-size: 1.35rem }
+.earlier .project { padding-block: 14px; row-gap: 4px }
+.earlier .project h3 { font-size: 1.2rem }
+.earlier .project p { font-size: .94rem }
+.earlier svg { width: 18px; height: 18px; justify-self: center }
 #beyond button {
   display: grid; align-items: end; width: 100%; min-height: clamp(240px, 30vw, 480px);
   padding-bottom: clamp(22px, 3vw, 46px); font-size: clamp(1.5rem, 2.2vw, 2rem); cursor: zoom-in;
@@ -143,7 +149,7 @@ html[lang=en] .bio { max-width: min(26em, 45vw) }
   .landscapes img { object-position: 58% 50% }
   .landscapes picture img { object-position: 71% 50% }
   .landscapes::after { background: linear-gradient(90deg,#03142cb5,transparent 83%),linear-gradient(#04142a88,transparent 42%,#04142a55 75%,#04142aab) }
-  .project { grid-template-columns: 25% 1fr auto }
+  .project { grid-template-columns: 25% 1fr 23px }
 }
 @media (max-width: 800px) {
   .top { min-height: 80px; gap: 17px }
@@ -220,6 +226,7 @@ html[lang=en] .bio { max-width: min(26em, 45vw) }
   .scroll { width: 44px }
 }
 @media (max-width: 385px) {
+  #projects .section-title span { display: none }
   .eyebrow { letter-spacing: .07em }
   .eyebrow::before { display: none }
   .button { padding-inline: 15px; font-size: .875rem }
