@@ -55,7 +55,7 @@ nav a:is(:hover, [aria-current])::after { transform: translateX(-50%) }
 }
 .eyebrow::before { content: ""; width: 42px; height: 1px; background: currentColor }
 h1 { font: 400 clamp(5.3rem, 8.6vw, 9.5rem)/1.07 var(--serif); letter-spacing: -.06em; margin: 12px 0 20px -.045em }
-.bio, .story { line-height: 1.9; font-size: clamp(1.05rem, 1.32vw, 1.28rem); letter-spacing: .04em; color: #f3f6fb; text-wrap: pretty }
+.bio { line-height: 1.9; font-size: clamp(1.05rem, 1.32vw, 1.28rem); letter-spacing: .04em; color: #f3f6fb; text-wrap: pretty }
 .bio { max-width: 31rem; text-shadow: 0 1px 5px #05112488 }
 .bio span { white-space: nowrap }
 .actions { gap: 16px; margin-top: 37px }
@@ -104,13 +104,14 @@ article p { margin: 14px 0 21px }
 .project svg { width: 23px; height: 23px; color: #51667c; transition: transform .25s }
 .project:hover h3, .project:hover svg { color: #215e99 }
 .project:hover svg { transform: scale(1.16) }
-#beyond {
-  padding-block: clamp(80px, 8vw, 156px);
-  background-image: linear-gradient(90deg, #061528c7, #06152877 43%, transparent 70%), url("assets/autumn.webp");
-  background-position: 65% 60%; background-size: cover;
+#beyond button {
+  display: grid; align-items: end; width: 100%; min-height: clamp(240px, 30vw, 480px);
+  padding-bottom: clamp(22px, 3vw, 46px); font-size: clamp(1.5rem, 2.2vw, 2rem); cursor: zoom-in;
+  background: linear-gradient(transparent 55%, #04142abf), url("assets/autumn.webp") 70% 59% / cover;
 }
-#beyond h2 { margin: 15px 0 25px; font-size: clamp(2.4rem, 3.4vw, 4rem) }
-.story { max-width: 27em; margin-bottom: 32px }
+#beyond .wrap { display: flex; justify-content: space-between; align-items: center }
+#beyond svg { width: 22px; height: 22px }
+#beyond button:focus-visible { outline-offset: -5px }
 footer .wrap { gap: 40px; min-height: 116px; font-size: .93rem; color: #dce5ef }
 footer .brand { font-size: 1.4rem }
 .profile { gap: 10px }
@@ -128,9 +129,8 @@ dialog::backdrop { background: #030d1a }
 html[lang=en] .section-title span { display: none }
 html[lang=en] :is(h2,h3) { font-weight: 400; letter-spacing: -.03em }
 html[lang=en] h3 { font-size: clamp(1.5rem, 2.1vw, 2rem) }
-html[lang=en] :is(.bio, .story, nav) { letter-spacing: normal; line-height: 1.65 }
+html[lang=en] :is(.bio, nav) { letter-spacing: normal; line-height: 1.65 }
 html[lang=en] .bio { max-width: min(26em, 45vw) }
-html[lang=en] .story { max-width: min(24em, 44vw) }
 
 @media (max-width: 980px) {
   .wrap { width: 88% }
@@ -138,7 +138,6 @@ html[lang=en] .story { max-width: min(24em, 44vw) }
   nav { gap: 22px; font-size: .93rem }
   .landscapes img { object-position: 58% 50% }
   .landscapes::after { background: linear-gradient(90deg,#03142cb5,transparent 83%),linear-gradient(#04142a88,transparent 42%,#04142a55 75%,#04142aab) }
-  .story { max-width: 50% }
   .project { grid-template-columns: 25% 1fr auto }
 }
 @media (max-width: 800px) {
@@ -161,7 +160,6 @@ html[lang=en] .story { max-width: min(24em, 44vw) }
   .project p { grid-column: 1 / -1 }
   .project svg { grid-area: 1/2 }
   .section-title { margin-bottom: 28px }
-  #beyond { background-position: 71% center }
   footer .wrap { gap: 24px }
 }
 @media (max-width: 800px) and (orientation: portrait) {
@@ -183,7 +181,7 @@ html[lang=en] .story { max-width: min(24em, 44vw) }
   .eyebrow { font-size: .75rem; letter-spacing: .12em; gap: 11px }
   .eyebrow::before { width: 27px }
   h1 { font-size: clamp(3.7rem, 15.6vw, 5.7rem); margin-block: 16px 21px }
-  .bio, .story { font-size: 1rem; letter-spacing: normal; line-height: 1.85 }
+  .bio { font-size: 1rem; letter-spacing: normal; line-height: 1.85 }
   .bio { text-wrap: balance }
   .bio, html[lang=en] .bio { max-width: 23em }
   .actions { margin-top: 29px; gap: 12px }
@@ -204,12 +202,6 @@ html[lang=en] .story { max-width: min(24em, 44vw) }
   article p { margin: 10px 0 15px }
   .project { padding-block: 23px }
   #projects .section-title { margin-bottom: 5px }
-  #beyond {
-    padding-block: 62px 150px;
-    background-image: linear-gradient(#04142aaf 10%,#04142a87 55%,transparent 100%), url("assets/autumn.webp");
-  }
-  .story, html[lang=en] .story { max-width: 23em }
-  #beyond h2 { margin: 10px 0 17px }
   footer .wrap { flex-wrap: wrap; padding-block: 30px; gap: 20px; font-size: .875rem }
   footer .brand { width: 100% }
   .profile { margin-right: auto }
